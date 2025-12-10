@@ -1,0 +1,29 @@
+name: CI/CD pipeline
+
+on:
+  push:
+    branches:
+      - master
+      - main
+  pull_request:
+    branches:
+      - master
+      - main
+
+jobs:
+  build-and-push:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      
+      - name: Login to DockerHub
+        run: |
+          echo ${{ secrets.DOCKERHUB_TOKEN }} | docker login -u ${{ secrets.DOCKERHUB_USERNAME }} --password-stdin
+      
+      - name: Build docker image
+        run: |
+          docker build ./auth-service --file ./auth-service/Dockerfile --tag ${{ secrets.DOCKERHUB_USERNAME }}/auth-service:latest
+      
+      - name: Push docker image
+        run: |
+          docker push ${{ secrets.DOCKERHUB_USERNAME }}/auth-service:latest
