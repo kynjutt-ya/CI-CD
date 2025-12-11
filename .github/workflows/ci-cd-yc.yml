@@ -5,14 +5,11 @@ on:
     branches:
       - master
       - main
-    paths:
-      - 'booking_service/**'
   pull_request:
     branches:
       - master
       - main
-    paths:
-      - 'booking_service/**'
+  workflow_dispatch:
 
 jobs:
   build-and-push-to-yc:
